@@ -181,7 +181,7 @@ export function ElizaFigure() {
             <Transcript lines={TODAY} />
           </div>
           <div className="mt-auto pt-4">
-            <p className="border-border bg-background text-muted-foreground flex h-9 items-center justify-between rounded-full border pr-1.5 pl-3.5 text-[13px]">
+            <p className="border-border bg-secondary text-muted-foreground flex h-9 items-center justify-between rounded-full border pr-1.5 pl-3.5 text-[13px]">
               Ask anything
               <Send className="size-6" />
             </p>
@@ -232,8 +232,8 @@ function Segment({ who, span }: { who: Who; span: Span }) {
         span.send ? 'pr-1' : 'pr-2.5'
       } ${
         who === 'you'
-          ? 'bg-[var(--turn-you)]/12 text-[var(--turn-you)]'
-          : 'bg-[var(--turn-ai)]/14 text-[var(--turn-ai)]'
+          ? 'bg-[var(--turn-you)]/12 text-[var(--turn-you-ink)]'
+          : 'bg-[var(--turn-ai)]/14 text-[var(--turn-ai-ink)]'
       }`}
       style={place}
     >
@@ -579,7 +579,7 @@ export function CaptionsFigure() {
                 className="text-foreground/85 text-[13px] leading-snug"
               >
                 &ldquo;{line.before}
-                <span className="font-medium text-[var(--turn-you)]">
+                <span className="font-medium text-[var(--turn-you-ink)]">
                   {line.word}
                 </span>
                 {line.after}&rdquo;
@@ -691,7 +691,7 @@ export function ThoughtsFigure() {
                 </p>
                 <div className="flex flex-col items-start gap-1.5">
                   <span
-                    className={`rounded-full bg-[var(--turn-ai)]/[0.07] px-2.5 py-0.5 text-[12px] font-medium text-[var(--turn-ai)] ${UNSEEN}`}
+                    className={`rounded-full bg-[var(--turn-ai)]/[0.07] px-2.5 py-0.5 text-[12px] font-medium text-[var(--turn-ai-ink)] ${UNSEEN}`}
                   >
                     {turn.thought}
                   </span>
@@ -722,7 +722,7 @@ export function ThoughtsFigure() {
                   <span
                     className={`mr-1.5 text-[12px] font-medium ${
                       line.who === 'ai'
-                        ? 'text-[var(--turn-ai)]'
+                        ? 'text-[var(--turn-ai-ink)]'
                         : 'text-muted-foreground'
                     }`}
                   >
@@ -744,7 +744,7 @@ export function ThoughtsFigure() {
                       className={`mb-2 rounded-[10px] px-2.5 py-1.5 ${
                         thought.said
                           ? SAID
-                          : `bg-background text-foreground/75 ${UNSEEN}`
+                          : `bg-secondary text-foreground/75 ${UNSEEN}`
                       }`}
                     >
                       {thought.text}
@@ -820,7 +820,7 @@ function Made({
 /** How long a cut runs */
 function Runs({ seconds }: { seconds: number }) {
   return (
-    <span className="bg-background border-border mx-0.5 rounded border px-1 font-mono text-[11px] whitespace-nowrap">
+    <span className="bg-secondary border-border mx-0.5 rounded border px-1 font-mono text-[11px] whitespace-nowrap">
       {seconds}s
     </span>
   )
@@ -1023,7 +1023,7 @@ function Chip({
       } ${
         on
           ? 'bg-foreground text-background'
-          : 'bg-background text-muted-foreground hover:text-foreground shadow-[0_0_0_1px_var(--border)]'
+          : 'bg-popover text-muted-foreground hover:text-foreground shadow-[0_0_0_1px_var(--border)]'
       } ${className}`}
     >
       {children}
@@ -1287,7 +1287,7 @@ export function FeedforwardFigure() {
         </p>
 
         {/* The message box */}
-        <div className="border-border bg-background rounded-[22px] border px-4 pt-3.5 pb-2.5 shadow-xs">
+        <div className="border-border bg-secondary rounded-[22px] border px-4 pt-3.5 pb-2.5 shadow-xs">
           <div className="text-foreground min-h-[26px] text-[15px] leading-[26px]">
             {typed === 0 && (
               <span className="text-muted-foreground/70">Ask anything</span>

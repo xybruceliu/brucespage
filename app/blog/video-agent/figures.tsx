@@ -151,7 +151,7 @@ export function ShotList() {
       <ol className="space-y-1.5">
         {shots.map((shot, i) => (
           <li key={i} className="flex items-baseline gap-2.5">
-            <span className="bg-background border-border shrink-0 rounded-md border px-1.5 font-mono text-[12px]">
+            <span className="bg-secondary border-border shrink-0 rounded-md border px-1.5 font-mono text-[12px]">
               [Shot {i + 1}]
             </span>
             <span>
@@ -469,7 +469,7 @@ export function ResolveFigure() {
               </svg>
 
               <div
-                className="border-border bg-background absolute top-0 left-0 flex gap-4 rounded-[var(--radius-xl)] border p-2"
+                className="border-border wall-card absolute top-0 left-0 flex gap-4 rounded-[var(--radius-xl)] border p-2"
                 style={{ width }}
               >
                 <img
@@ -496,7 +496,7 @@ export function ResolveFigure() {
               {NODES.map((n) => (
                 <div
                   key={n.key}
-                  className="border-border bg-background absolute rounded-[var(--radius-lg)] border px-2.5 py-2"
+                  className="border-border wall-card absolute rounded-[var(--radius-lg)] border px-2.5 py-2"
                   style={{
                     left: x(n),
                     top: y(n),
@@ -632,7 +632,7 @@ function KeyframeCard({
   children?: ReactNode
 }) {
   return (
-    <div className="border-border bg-background flex h-full flex-col rounded-[var(--radius-md)] border p-1.5">
+    <div className="border-border bg-secondary flex h-full flex-col rounded-[var(--radius-md)] border p-1.5">
       {n !== undefined && (
         <p className="mb-1 px-0.5 font-mono text-[12px] leading-none">
           <span className="font-semibold">{n}</span>
@@ -676,7 +676,7 @@ function Frame({
   const keyframe = kind === 'keyframe'
   return (
     <div
-      className={`relative aspect-video overflow-hidden rounded-[var(--radius-md)] ${keyframe ? 'border-border bg-background border' : 'bg-black'}`}
+      className={`relative aspect-video overflow-hidden rounded-[var(--radius-md)] ${keyframe ? 'border-border bg-secondary border' : 'bg-black'}`}
     >
       <div className={`absolute ${keyframe ? 'inset-[5px]' : 'inset-0'}`}>
         {video ??
@@ -1523,7 +1523,7 @@ export function RiverFigure() {
                 className="absolute"
                 style={{ left: left(i), top: thumbsY, width: seconds * px }}
               >
-                <div className="border-border bg-background rounded-[var(--radius-md)] border p-1">
+                <div className="border-border bg-secondary rounded-[var(--radius-md)] border p-1">
                   <p className="mb-1 px-0.5 font-mono text-[12px] leading-none font-semibold">
                     {i + 1}
                   </p>
@@ -1787,7 +1787,7 @@ export function ReviewFigure() {
             <span className="relative z-10 my-2 flex size-5 items-center justify-center rounded-full border border-[var(--doki-sky-line)] bg-[var(--doki-sky-bg)] text-[11px] font-semibold text-[var(--doki-sky)] tabular-nums">
               {i + 1}
             </span>
-            <div className="border-border bg-background w-full flex-1 rounded-[var(--radius-lg)] border p-3">
+            <div className="border-border bg-secondary w-full flex-1 rounded-[var(--radius-lg)] border p-3">
               <p className="text-foreground text-[13px] font-medium">
                 {review.check}
               </p>

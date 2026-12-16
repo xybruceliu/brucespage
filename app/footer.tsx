@@ -74,7 +74,7 @@ export function Footer() {
     <footer className="border-border mt-8 border-t px-0 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-xs">
         <FooterCredit />
-        {/* On the home page, the sun's path goes here (components/sunlight).
+        {/* The sun's path goes here, on every page (components/sunlight).
             The site follows the visitor's clock, so there is no theme
             switch. */}
         <div id="sun-path" className="ml-auto" />

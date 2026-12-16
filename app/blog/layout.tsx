@@ -57,7 +57,9 @@ export default function LayoutBlogPost({
 }) {
   return (
     <>
-      <div className="bg-background pointer-events-none fixed top-0 left-0 z-10 h-12 w-full to-transparent backdrop-blur-xl [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      {/* The post blurs away under the top edge. Only a blur, with no colour
+          of its own: the wall behind it changes with the light */}
+      <div className="pointer-events-none fixed top-0 left-0 z-10 h-12 w-full backdrop-blur-xl [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <ScrollProgress
         className="bg-border fixed top-0 z-20 h-0.5"
         springOptions={{

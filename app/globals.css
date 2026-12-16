@@ -292,19 +292,37 @@
   Doki's editor colors, for the post's examples and figures (they're Doki's
   own, from its client/src/index.css): sky for @ tags, purple for # tags, rose
   for the "=" of a definition, cyan for sound. Each has a tint for chips and a
-  line color for borders and edges, and a dark-mode version.
+  line color for borders and edges, and a dark-mode version. The four that
+  color words deepen on a darker day wall, by as much as the sky says
+  (--ink-deepen, components/sunlight/sky.ts), so they stay readable on it.
 */
 :root {
-  --doki-sky: oklch(0.5 0.12 243);
+  --doki-sky: color-mix(
+    in oklch,
+    oklch(0.5 0.12 243),
+    black var(--ink-deepen, 0%)
+  );
   --doki-sky-bg: oklch(0.95 0.03 237);
   --doki-sky-line: oklch(0.68 0.15 237);
-  --doki-pur: oklch(0.5 0.24 302);
+  --doki-pur: color-mix(
+    in oklch,
+    oklch(0.5 0.24 302),
+    black var(--ink-deepen, 0%)
+  );
   --doki-pur-bg: oklch(0.95 0.03 307);
   --doki-pur-line: oklch(0.63 0.23 304);
-  --doki-rose: oklch(0.51 0.2 17);
+  --doki-rose: color-mix(
+    in oklch,
+    oklch(0.51 0.2 17),
+    black var(--ink-deepen, 0%)
+  );
   --doki-rose-bg: oklch(0.95 0.03 17);
   --doki-rose-line: oklch(0.7 0.16 17);
-  --doki-cyan: oklch(0.52 0.09 223);
+  --doki-cyan: color-mix(
+    in oklch,
+    oklch(0.52 0.09 223),
+    black var(--ink-deepen, 0%)
+  );
 }
 .dark {
   --doki-sky: oklch(0.8 0.1 237);
@@ -322,15 +340,29 @@
 /*
   Who holds the floor, for the figures of "Why Are We Still Taking Turns with
   AI?" (the demos' own colors, from intra-turn's web/src/index.css): blue for
-  you, green for the AI, each with a dark-mode version.
+  you, green for the AI, each with a dark-mode version. As the color of words
+  each is a step deeper than as a fill, and deepens further on a darker day
+  wall, like Doki's above.
 */
 :root {
   --turn-you: oklch(0.561 0.2145 265.13);
   --turn-ai: oklch(0.6 0.13 158);
+  --turn-you-ink: color-mix(
+    in oklch,
+    oklch(0.5 0.21 265),
+    black var(--ink-deepen, 0%)
+  );
+  --turn-ai-ink: color-mix(
+    in oklch,
+    oklch(0.47 0.12 158),
+    black var(--ink-deepen, 0%)
+  );
 }
 .dark {
   --turn-you: oklch(0.72 0.14 260);
   --turn-ai: oklch(0.74 0.13 158);
+  --turn-you-ink: var(--turn-you);
+  --turn-ai-ink: var(--turn-ai);
 }
 
 /*
@@ -437,7 +469,7 @@
   }
 }
 
-/* ---------- The sun's path, in the footer of the home page ---------- */
+/* ---------- The sun's path, in the footer ---------- */
 
 .sun-path-suffix {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
@@ -461,7 +493,15 @@
   grid-area: 1 / 1;
 }
 
-/* Pictures on the home page take the light of the room (see sky.ts). In a
+/* A card that has to hide what runs behind it, such as a diagram's lines.
+   Most surfaces on the wall are see-through (--secondary), so the light
+   reaches them; this one is the same tint laid over the wall's own colour. */
+.wall-card {
+  background: linear-gradient(var(--secondary), var(--secondary)),
+    var(--background);
+}
+
+/* Pictures take the light of the room (see sky.ts). In a
    layer, so an element's own transition utilities still win. */
 @layer components {
   .sky-media {

@@ -92,13 +92,13 @@ export default function RootLayout({
           }}
         />
         {/* There is no light or dark mode to pick: the site follows the
-            visitor's sky, and the home page is a wall that takes the colour
-            of the hour. Work out roughly where they are from their time zone
+            visitor's sky, and every page is a wall that takes the colour of
+            the hour. Work out roughly where they are from their time zone
             and set both before the first frame, so nothing flashes; Sunlight
             keeps them up to date after that. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `var p;try{p=window.__sunPlace=(${place.toString()})()}catch(e){}try{(${paintSky.toString()})(undefined,location.pathname==='/',true,p)}catch(e){}`,
+            __html: `var p;try{p=window.__sunPlace=(${place.toString()})()}catch(e){}try{(${paintSky.toString()})(undefined,true,p)}catch(e){}`,
           }}
         />
         <Sunlight />

@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { usePathname } from 'next/navigation'
 import { SunPath } from './sun-path'
 import { here, paintSky, type RGB, type Sky } from './sky'
 import { makeScene, SCENES, type Scene, type SceneName } from './scenes'
 
-// The home page as a sunlit wall, after Sunstill (sunstill.app). The wall
+// Every page as a sunlit wall, after Sunstill (sunstill.app). The wall
 // takes the colour of the hour on the visitor's clock, and the sun (or the
 // moon) comes in through a window in the side wall, just past the right edge
 // of the screen, so the patch of light sweeps across the page over the day.
@@ -367,23 +366,8 @@ function grain() {
 const HOUR = 3600e3
 const DAY = 24 * HOUR
 
+// It sits in the root layout, so one room carries over from page to page
 export function Sunlight() {
-  const pathname = usePathname()
-  return pathname === '/' ? <Room /> : <PlainSky />
-}
-
-// Every other page: light by day and dark by night, and nothing more
-function PlainSky() {
-  useEffect(() => {
-    const paint = () => paintSky(undefined, false, true, here())
-    paint()
-    const id = window.setInterval(paint, 60_000)
-    return () => window.clearInterval(id)
-  }, [])
-  return null
-}
-
-function Room() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const grainRef = useRef<HTMLDivElement>(null)
   // How far the visitor has moved the clock on, and the real time it counts
@@ -441,7 +425,7 @@ function Room() {
     let resizing = 0
 
     const repaint = () => {
-      sky = paintSky(Date.now() + shown, true, true, here())
+      sky = paintSky(Date.now() + shown, true, here())
     }
     const render = (time: number) => {
       const dt = Math.min(100, time - lastFrame)
@@ -504,8 +488,6 @@ function Room() {
       document.removeEventListener('visibilitychange', play)
       still.removeEventListener('change', play)
       redraw.current = null
-      // Hand the page back to the plain sky of every other page
-      paintSky(undefined, false, true, here())
     }
   }, [])
 
