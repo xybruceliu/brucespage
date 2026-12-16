@@ -373,6 +373,14 @@ export const PROJECTS: Project[] = [
 // `export const metadata = { title, ... }` for its <title> and social card.
 export const BLOG_POSTS: BlogPost[] = [
   {
+    title: 'Why Are We Still Taking Turns with AI?',
+    description:
+      'The chat box is sixty years old: why turn-taking became the default for AI, what it costs, and what opens up beyond it.',
+    date: 'Dec 2026',
+    link: '/blog/beyond-taking-turns',
+    uid: 'beyond-taking-turns',
+  },
+  {
     title: 'Designing a Video Agent That Can Actually Make a Long Film',
     description:
       'Definitions, shot planning, incremental editing and reviews: the four parts a video agent needs to make a long film.',

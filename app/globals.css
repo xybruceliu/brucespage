@@ -319,6 +319,124 @@
   --doki-cyan: oklch(0.8 0.09 215);
 }
 
+/*
+  Who holds the floor, for the figures of "Why Are We Still Taking Turns with
+  AI?" (the demos' own colors, from intra-turn's web/src/index.css): blue for
+  you, green for the AI, each with a dark-mode version.
+*/
+:root {
+  --turn-you: oklch(0.561 0.2145 265.13);
+  --turn-ai: oklch(0.6 0.13 158);
+}
+.dark {
+  --turn-you: oklch(0.72 0.14 260);
+  --turn-ai: oklch(0.74 0.13 158);
+}
+
+/*
+  The line Feedforward draws under a word that leaves a decision open, in the
+  same post's figures: dashes that march while the AI is still working out what
+  to ask, dashes at rest for its guess, and a solid line once the choice is
+  yours. Drawn as a background, so the three states share one height and place.
+*/
+.turn-mark {
+  --mark: color-mix(in oklch, var(--foreground) 50%, transparent);
+  padding-bottom: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--mark) 50%, transparent 0) repeat-x 0
+    100% / 6px 2px;
+}
+.turn-mark[data-state='wait'] {
+  animation: turn-march 0.45s linear infinite;
+}
+.turn-mark[data-state='yours'] {
+  --mark: var(--foreground);
+  background-image: linear-gradient(var(--mark), var(--mark));
+}
+@keyframes turn-march {
+  to {
+    background-position-x: 6px;
+  }
+}
+/* The caret in the figures' message boxes */
+.turn-caret {
+  animation: turn-caret 1.1s steps(1) infinite;
+}
+@keyframes turn-caret {
+  50% {
+    opacity: 0;
+  }
+}
+/* ELIZA's terminal in the first figure: green phosphor on a dark tube, the
+   same in light and dark mode. The glass darkens toward its edges, scan lines
+   lie over the text, and the dots of who speaks take their dark-mode colors. */
+.turn-crt {
+  --turn-you: oklch(0.72 0.14 260);
+  --turn-ai: oklch(0.74 0.13 158);
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    #0c2014 0%,
+    #060d08 76%,
+    #020503 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(134 239 172 / 0.18),
+    inset 0 0 44px rgb(0 0 0 / 0.75);
+  color: #86efac;
+  text-shadow: 0 0 8px rgb(74 222 128 / 0.55);
+}
+.turn-crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / 0.26) 2px 3px
+  );
+}
+
+/* The thoughts beside a conversation: a list written twice, which moves up by
+   one copy and starts over, fading out at both ends; it holds still under the
+   pointer, to be read */
+.turn-stream {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+}
+.turn-flow {
+  animation: turn-flow 24s linear infinite;
+}
+.turn-stream:hover .turn-flow {
+  animation-play-state: paused;
+}
+@keyframes turn-flow {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn-mark[data-state='wait'],
+  .turn-caret,
+  .turn-flow {
+    animation: none;
+  }
+}
+
 /* ---------- The sun's path, in the footer of the home page ---------- */
 
 .sun-path-suffix {

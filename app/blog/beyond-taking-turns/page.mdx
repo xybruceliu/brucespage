@@ -1,0 +1,159 @@
+import {
+  Blank,
+  BlanksFigure,
+  CaptionsFigure,
+  DokiFigure,
+  ElizaFigure,
+  FeedforwardFigure,
+  StructuresFigure,
+  Tag,
+  ThoughtsFigure,
+  TurnsFigure,
+} from './figures'
+import { PostMeta } from '../post-meta'
+
+export const metadata = {
+  title: 'Why Are We Still Taking Turns with AI?',
+  description:
+    'The chat box is sixty years old. Why turn-taking became the default for AI, what it costs, and two demos that let you and the AI take part in the middle of a turn.',
+  alternates: { canonical: '/blog/beyond-taking-turns' },
+}
+
+# Why Are We Still Taking Turns with AI?
+
+<PostMeta post="beyond-taking-turns" date="December 2026" />
+
+In 1966, [ELIZA](https://doi.org/10.1145/365153.365168) talked to people through a chat box. You typed a message, and it replied.
+
+Sixty years later, models can write software, make films and plan your trip, and people seriously debate whether we are reaching AGI. But the vessel has barely changed. A chatbot, an image generator, a coding agent and a video tool are very different products, and yet they all look the same: a chat box. The user prompts and the AI waits. The user sends and the AI responds.
+
+<ElizaFigure />
+
+I think of chat as a **walkie-talkie**. You talk, you press send, which is how you say "over", and then you wait. Only when the answer comes back do you find out whether the other side understood you.
+
+Last month I shared two small demos on X, [Feedforward](https://demos.liubruce.me/intra-turn/app.html) and [Leaving Blanks](https://demos.liubruce.me/intra-turn/blanks.html). Each changes the chat box in one place: it lets something happen in the middle of a turn. The thread got more than 800,000 views, which I really didn't expect. I take it as a sign that many people feel AI interfaces are still underexplored.
+
+This post is the thinking behind those demos. It starts with my PhD thesis, [Beyond Taking Turns in Human-AI Interaction](https://escholarship.org/uc/item/28d8b7wd), and the three systems in it.
+
+## Turn-taking makes sense
+
+I'm not saying turn-taking is bad. Human conversation is organized in turns. In a classic 1974 paper, [Sacks, Schegloff and Jefferson](https://doi.org/10.2307/412243) described how one person speaks at a time, and how speakers change with very little gap or overlap. Early computers adopted the same structure, from the command line to the chatbot, because alternating between input and output was both intuitive and technically necessary. Language models fit it too, since they generate one token after another.
+
+So turn-taking works well for many tasks, and it is familiar to everyone. The problem is that it became the default, and a default stops looking like a choice. In the thesis, I call it "an implicit and largely unexamined design constraint". We build as if the chat box were the upper bound of interaction, when it is only one point in a much larger design space.
+
+## Human conversation is not the ceiling
+
+A paper I keep coming back to is [Beyond Being There](https://doi.org/10.1145/142750.142769), written by Jim Hollan and Scott Stornetta in 1992. At the time, telecommunication tools tried to make a call feel as close as possible to being in the same room. Hollan and Stornetta argued that this is the wrong goal. A tool that only imitates face-to-face conversation will always be a weaker copy of it. Instead, we should ask what the new medium can do that being there can't.
+
+I think the same holds for AI. From the thesis:
+
+> By designing AI systems to mirror the turn-taking mechanics of human conversation, we inherit a set of constraints that may not be necessarily intrinsic to intelligent systems.
+
+People take turns for good reasons. We have one mouth and limited attention, so it is hard to listen and speak at the same time, and nobody likes being interrupted. An AI has none of these limits. It can read while you are still writing. It doesn't get offended when you cut in. It can rewrite what it has already said, show what it is thinking, and answer with a piece of interface instead of a paragraph. None of this fits into "you send, I respond".
+
+## Three constraints we inherit
+
+In the thesis, I name three constraints that turn-taking puts on human-AI interaction:
+
+- **Linear.** There is only one stream of action and response at a time. You ask an AI to plan a birthday party, and it starts writing a long list of ideas. Then you realize you forgot to say that the party is for a five-year-old, and you need a whole new turn to fix it.
+- **Reactive.** The AI acts only when you ask it to. An agent in your team's Slack channel may know that the date you are about to pick doesn't work for half of the team, but it says nothing until someone asks.
+- **Transient.** The context lives in a chat log and soon scrolls out of view. You give an agent a task, it works for an hour, and you get one final answer back. There is nothing in between that the two of you can look at and work on together.
+
+Even people don't collaborate in strict turns. At a whiteboard, someone draws while another person talks, people jump in when they have an idea, and everything stays on the board for others to build on. That is parallel, proactive and persistent: the opposite of each constraint above.
+
+## One system for each
+
+In my thesis, I built one system for each of the three.
+
+<StructuresFigure />
+
+### Parallel: Visual Captions
+
+[Visual Captions](https://doi.org/10.1145/3544548.3581566) adds a visual channel next to speech. While two people talk in a video call, the AI listens and shows relevant visuals in real time. If someone mentions sukiyaki and you don't know what that is, a picture shows up. If I talk about my family's trip to Disneyland, it brings up a photo from my own album.
+
+<CaptionsFigure />
+
+Nobody prompts the AI, and it never takes a turn. Two channels at once is more than a normal conversation asks of people, and we weren't sure they could handle it. In a study with 26 people, they could: when the AI showed visuals on its own, the call felt no more demanding than a normal one. The only setting that felt harder was the one where people had to ask for the visuals. One participant said, "Whenever I'm confused I can just take a look at the right side."
+
+### Proactive: Inner Thoughts
+
+The usual way to make an AI proactive is to predict who speaks next. But in a group chat the floor is usually open, and on those turns language models guessed no better than chance.
+
+Our intuition was that whether you speak up depends on what is going on inside you. So [Inner Thoughts](https://doi.org/10.1145/3706598.3713760) gives the agent a stream of thoughts of its own, which keeps running alongside the conversation. Each thought is scored for how motivated the agent is to say it, and most are never said. When one is strong enough, the agent speaks up without being asked.
+
+Today's models also think before they answer, but that thinking starts when you send and ends when they reply. Here, it doesn't wait for a turn.
+
+<ThoughtsFigure />
+
+Staying quiet also turned out not to be the safe choice: when we put three versions of the agent into real group chats, the most selective one, the closest to today's assistants, was ranked last by 7 of 12 people.
+
+### Persistent: Doki
+
+The third system is about the whiteboard itself. When you make a video with AI today, the work is either hidden or scattered: an agent disappears for an hour and returns with a finished film, or you carry each step by hand across six tools.
+
+In [Doki](https://doki.mov), the whole film is one document. A paragraph is a scene, a sentence is a shot, and a name like <Tag>@Mars</Tag> is defined once and used by every shot that mentions it. Change one word of that definition, and Doki knows which shots are out of date. Doki's agent, the subject of [an earlier post](/blog/video-agent), works in the same document. It doesn't hand you a video. It writes shots and music into the text, where you can read what it changed, and change it again.
+
+<DokiFigure />
+
+In a week-long study, people handed more and more of the work to the agent, and still felt the film was theirs. One participant told us: "When I use Midjourney, I give the credit to Midjourney. With Doki, every choice of image or cut made me feel I'm a video maker."
+
+## Feedforward: the AI takes part in your turn
+
+The two demos bring these ideas back to the most familiar interface of all: plain text chat.
+
+Say you tell a friend, "Plan a week in Japan with my kids." While you are still talking, your friend can nod, or look confused. You can tell how you are being understood before you finish the sentence.
+
+A chatbot gives you none of that. It waits for you to press send, and then it quietly makes a dozen decisions for you: which part of Japan, how old the kids are, how much to spend, whether you want a day-by-day itinerary or just some ideas. You find out what it assumed only after it has written the whole answer, and if a guess is wrong, fixing it costs you another turn.
+
+Herbert Clark and Edward Schaefer [described](https://doi.org/10.1207/s15516709cog1302_7) several ways a listener shows that they have understood, from simply paying attention, to a nod, to a relevant reply. Today's chatbots use only the last one, and it is the most expensive: an 800-word answer.
+
+But an AI can do even more than a friend can. In [Feedforward](https://demos.liubruce.me/intra-turn/app.html), it starts working while you are still typing. As each word lands, it underlines the ones that leave a decision open. Hover over "Japan", and a small card asks "Which part?", with the AI's guess already selected. A line above the message box says what kind of answer it is planning. If a guess is wrong, you change it with one click. If you ignore it all, the AI goes ahead with its guesses.
+
+<FeedforwardFigure />
+
+The name comes from interaction design: feedback tells you what just happened, and feedforward tells you what is about to happen. In the birthday party example, I would have seen that it was planning for an adult before it wrote a word. A friend can nod, but a friend can't lay out every assumption they are making, word by word, and let you change any of them before you finish the sentence. Your turn hasn't ended, but the AI is already taking part in it.
+
+## Leaving Blanks: you take part in the AI's turn
+
+The second demo is the other half of the pair: in [Leaving Blanks](https://demos.liubruce.me/intra-turn/blanks.html), you speak into the AI's turn.
+
+When a chatbot doesn't know something, it makes something up so that it can finish its turn. You didn't say how many people are coming to dinner, so it plans for six. In Leaving Blanks, the answer leaves a blank instead: "Here's the plan for a dinner for <Blank>how many</Blank>, built around <Blank>his favorite food</Blank>, with a toast that sounds <Blank>the tone</Blank>."
+
+A blank marks something only you know, something the AI is unsure about, or something that should be in your own words. You fill each one with a click, and the answer goes on in the same turn. Change one later, and only the parts that depend on it are rewritten.
+
+<BlanksFigure />
+
+Conversation analysts call this collaborative completion: one person starts a sentence and another finishes it. Here, one turn is built by two.
+
+## Keep the turn, fill the gap
+
+Neither demo removes the send button. Going beyond turn-taking doesn't mean getting rid of turns. Pressing send is how you say "I'm done", and people need that control. What changes is that the turn gets thicker, because more can happen inside it.
+
+<TurnsFigure />
+
+Three principles guided both designs, and I think they apply to anything that happens in the middle of a turn:
+
+- **Cheaper than a turn.** Whatever happens inside a turn has to cost less than starting a new one: a glance or a click, not another message.
+- **Ignorable by default.** If you do nothing, things still move forward. Feedforward goes ahead with its guesses, and Leaving Blanks writes around a blank whenever it can.
+- **No hidden guesses.** A clarifying question costs you a turn now, and a silent guess costs you one later. So Feedforward shows its guesses before you send, and Leaving Blanks leaves a blank where it shouldn't guess at all.
+
+And neither demo needed a new model. Both run on the same models as any chatbot. Only the structure of the interaction is different.
+
+## Looking ahead
+
+Once you stop treating turn-taking as a given, there is a lot more to design. Feedforward and Leaving Blanks are two early explorations, and they are meant to raise questions more than to be finished products.
+
+How much should an AI show before it becomes noise? In both the Visual Captions and Inner Thoughts studies, people were split on how proactive the AI should be, so there is probably no single right level. What does a thicker turn look like in voice, or with an agent that works for hours?
+
+And the question I'm most curious about: what can working with an AI be that working with a person can't? One person can work with many agents at once. A conversation can branch instead of running in a single line. The interface itself can be generated for the task.
+
+As models become more capable, what it is like to work with them will matter just as much as what they can do.
+
+You can try both demos at [demos.liubruce.me/intra-turn](https://demos.liubruce.me/intra-turn/), and the full argument is in [my thesis](https://escholarship.org/uc/item/28d8b7wd). If you are building something beyond the chat box, I would love to hear about it. I'm excited to see what else we can all build.
+
+## Links
+
+- **Demos:** [Feedforward](https://demos.liubruce.me/intra-turn/app.html), [Leaving Blanks](https://demos.liubruce.me/intra-turn/blanks.html)
+- **Thesis:** [Beyond Taking Turns in Human-AI Interaction](https://escholarship.org/uc/item/28d8b7wd) (UCLA, 2026)
+- **Systems:** [Visual Captions](https://doi.org/10.1145/3544548.3581566) (CHI 2023), [Inner Thoughts](https://doi.org/10.1145/3706598.3713760) (CHI 2025), [Doki](https://dl.acm.org/doi/10.1145/3830398.3830715) (UIST 2026)
+- **References:** [ELIZA](https://doi.org/10.1145/365153.365168) (Weizenbaum, 1966), [A Simplest Systematics for the Organization of Turn-Taking for Conversation](https://doi.org/10.2307/412243) (Sacks, Schegloff and Jefferson, 1974), [Contributing to Discourse](https://doi.org/10.1207/s15516709cog1302_7) (Clark and Schaefer, 1989), [Beyond Being There](https://doi.org/10.1145/142750.142769) (Hollan and Stornetta, 1992)
