@@ -4,7 +4,7 @@ import { useMemo, useRef } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { here, paintSky, type RGB } from './sky'
 
-// The sun's path through today, in the footer of the home page: the curve of
+// The sun's path through today, in the footer of every page: the curve of
 // its height over the day, the horizon as a dashed line, and the sun on it
 // now. Drag the sun along it, or use the arrow keys, to move the wall's hour.
 
@@ -46,7 +46,7 @@ function useDay(now: number) {
   const start = midnight(now)
   return useMemo(() => {
     const samples = Array.from({ length: 97 }, (_, i) =>
-      paintSky(start + i * 15 * MINUTE, true, false, here()),
+      paintSky(start + i * 15 * MINUTE, false, here()),
     )
     const crossings: number[] = []
     for (let i = 1; i < samples.length; i++) {

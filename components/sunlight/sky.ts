@@ -1,11 +1,9 @@
 // The site has no light or dark mode of its own: it follows the visitor's
-// clock. On the home page the page is a wall in a room with a window, and
-// this works out what that wall looks like right now: its colour, the colour
-// of the light coming through the window, and where that light comes from.
-// It sets the page's colours to match, so the text stays readable on a wall
-// that is pale at noon and nearly black at night. Every other page simply
-// goes light by day and dark by night, turning when the home page's text
-// would.
+// clock. Every page is a wall in a room with a window, and this works out
+// what that wall looks like right now: its colour, the colour of the light
+// coming through the window, and where that light comes from. It sets the
+// page's colours to match, so the text stays readable on a wall that is pale
+// at noon and nearly black at night.
 //
 // `paintSky` is also inlined into the page as a script that runs before the
 // first paint, so it must stay self-contained: no imports, nothing from
@@ -44,13 +42,12 @@ declare global {
 export const here = () =>
   typeof window === 'undefined' ? undefined : window.__sunPlace
 
-/** `time` defaults to now; `home` is false on every page but the home page;
- * with `apply` false it only works the sky out and leaves the page alone.
- * `at` is where the visitor is, [latitude, longitude] from `place()`; without
- * it, the middle of their time zone at a temperate latitude. */
+/** `time` defaults to now; with `apply` false it only works the sky out and
+ * leaves the page alone. `at` is where the visitor is, [latitude, longitude]
+ * from `place()`; without it, the middle of their time zone at a temperate
+ * latitude. */
 export function paintSky(
   time?: number,
-  home = true,
   apply = true,
   at?: [number, number],
 ): Sky {
@@ -275,7 +272,6 @@ export function paintSky(
     root.classList.toggle('dark', family === 'dark')
     root.classList.toggle('light', family === 'light')
     root.style.colorScheme = family
-    // Only the home page is a wall; other pages keep their usual colours
     const tokens: [string, string][] = [
       ['--background', css(wall)],
       ['--foreground', css(fg)],
@@ -292,6 +288,14 @@ export function paintSky(
       ['--accent-foreground', css(fg)],
       ['--border', 'rgba(' + ink + ', 0.12)'],
       ['--ring', css(muted)],
+      // Coloured words (a post's tags, the labels in its figures) are tuned
+      // for a pale wall. On the darker walls of a low sun they deepen by this
+      // much, to keep their contrast (app/globals.css)
+      [
+        '--ink-deepen',
+        (family === 'light' ? 26 * smooth(0.8, 0.4, wallY) : 0).toFixed(1) +
+          '%',
+      ],
       // Pictures hang on the same wall: a touch dimmer at night, so white
       // screenshots don't glare on a dark wall, and warmer at the ends of
       // the day
@@ -306,14 +310,11 @@ export function paintSky(
           ')',
       ],
     ]
-    for (let i = 0; i < tokens.length; i++) {
-      if (home) root.style.setProperty(tokens[i][0], tokens[i][1])
-      else root.style.removeProperty(tokens[i][0])
-    }
-    const chrome = home ? css(wall) : family === 'dark' ? '#0a0a0a' : '#ffffff'
+    for (let i = 0; i < tokens.length; i++)
+      root.style.setProperty(tokens[i][0], tokens[i][1])
     const metas = document.querySelectorAll('meta[name="theme-color"]')
     for (let i = 0; i < metas.length; i++)
-      metas[i].setAttribute('content', chrome)
+      metas[i].setAttribute('content', css(wall))
   }
 
   return {
