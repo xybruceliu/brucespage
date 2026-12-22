@@ -155,10 +155,8 @@ export function ElizaFigure() {
       fixed={false}
       caption={
         <>
-          ELIZA in 1966, with the opening of the conversation in
-          Weizenbaum&rsquo;s paper, and a chat with an AI product today. The
-          dots show who is speaking: a person, then the machine, in the same
-          order sixty years apart.
+          The first exchange comes from Weizenbaum&rsquo;s 1966 paper. Follow
+          the dots to see who has the floor in each conversation.
         </>
       }
     >
@@ -176,7 +174,7 @@ export function ElizaFigure() {
             />
           </p>
         </Era>
-        <Era year="2026" name="Every AI product">
+        <Era year="2026" name="A chatbot today">
           <div className="text-[13px]">
             <Transcript lines={TODAY} />
           </div>
@@ -200,7 +198,7 @@ export function ElizaFigure() {
 type Span = {
   at: number
   len: number
-  /** What it is, written inside it (figure 8) */
+  /** What it is, written inside it (figure 4) */
   say?: string
   /** You press send at its end: the end of a turn */
   send?: boolean
@@ -389,7 +387,7 @@ function Ways({
 }
 
 // -----------------------------------------------------------------------------
-// Figure 2: turn-taking, and three structures beyond it
+// Figure 5: turn-taking, and three structures beyond it
 // -----------------------------------------------------------------------------
 
 /** Many short contributions, packed one after another from the left */
@@ -462,12 +460,12 @@ const STRUCTURES: Way[] = [
 export function StructuresFigure() {
   return (
     <Figure
-      number={2}
+      number={5}
       caption={
         <>
-          Who is active over time, in turn-taking and in the three structures
-          from my thesis that go beyond it (after its Figure 1.2). Each comes
-          from one of the systems below.
+          The three projects below explore what people and AI can do at the same
+          time, who can initiate a contribution, and what stays available to
+          edit. Adapted from Figure 1.2 of my thesis.
         </>
       }
     >
@@ -482,7 +480,7 @@ export function StructuresFigure() {
 }
 
 // -----------------------------------------------------------------------------
-// Figure 3: Visual Captions, two channels at the same time
+// Figure 6: Visual Captions, two channels at the same time
 // -----------------------------------------------------------------------------
 
 // What is said, the words the AI picks up, and where its picture comes from.
@@ -545,13 +543,11 @@ function Channel({
 export function CaptionsFigure() {
   return (
     <Figure
-      number={3}
+      number={6}
       caption={
         <>
-          Visual Captions, redrawn. The speech never stops, and the AI never
-          takes a turn: its pictures arrive on a second channel, next to the
-          words they are about. The photos here stand in for what the system
-          showed.
+          Visual Captions during a call. I&rsquo;ve recreated the interface here
+          with stand-in photos.
         </>
       }
     >
@@ -609,7 +605,7 @@ export function CaptionsFigure() {
 }
 
 // -----------------------------------------------------------------------------
-// Figure 4: Inner Thoughts, thinking that doesn't wait for a turn
+// Figure 7: Inner Thoughts, thinking that doesn't wait for a turn
 // -----------------------------------------------------------------------------
 
 // After the talk's slide "Looking at it from today": the same offsite, asked of
@@ -656,7 +652,7 @@ const THOUGHTS: { text: string; said?: boolean }[] = [
   { text: 'Maybe suggest the week after' },
 ]
 
-/** Thinking that nobody sees: dashed, as in figure 2 */
+/** Thinking that nobody sees: dashed, as in figure 5 */
 const UNSEEN = 'border border-dashed border-[var(--turn-ai)]/55'
 /** What the agent says out loud */
 const SAID =
@@ -665,15 +661,13 @@ const SAID =
 export function ThoughtsFigure() {
   return (
     <Figure
-      number={4}
+      number={7}
       fixed={false}
       caption={
         <>
-          Thinking inside a turn, and thinking that doesn&rsquo;t wait for one.
-          A reasoning model thinks after you send and before it replies. With
-          Inner Thoughts, the agent&rsquo;s thoughts keep coming while people
-          talk. Most stay unsaid, and one is said without anyone asking. An
-          illustration, after a slide from my talk.
+          In Inner Thoughts, the agent considers several things it could say as
+          people talk. Only one makes it into this conversation. Adapted from a
+          slide in my talk.
         </>
       }
     >
@@ -762,7 +756,7 @@ export function ThoughtsFigure() {
 }
 
 // -----------------------------------------------------------------------------
-// Figure 5: Doki, one document that both write in
+// Figure 8: Doki, one document that both write in
 // -----------------------------------------------------------------------------
 
 // The document of the talk's recorded demo, "A Sprout on Mars", after its agent
@@ -855,14 +849,13 @@ function DocLine({ by, children }: { by: Who[]; children: ReactNode }) {
 export function DokiFigure() {
   return (
     <Figure
-      number={5}
+      number={8}
       fixed={false}
       caption={
         <>
-          A Doki document, shortened, after I asked its agent for a faster cut
-          with music. The agent defined a new object, wrote a line of music, and
-          cut my one shot into three, all in the text I was already working in.
-          Green marks what it wrote; the colors are added for this figure.
+          The green highlights show the agent&rsquo;s edits. It split one shot
+          into three, defined a new object, and added music. I&rsquo;ve
+          shortened the document for this example.
         </>
       }
     >
@@ -1073,7 +1066,7 @@ function StageButton({
 }
 
 // -----------------------------------------------------------------------------
-// Figure 6: Feedforward
+// Figure 2: Feedforward
 // -----------------------------------------------------------------------------
 
 const REQUEST = 'Plan a week in Japan with my kids.'
@@ -1249,14 +1242,12 @@ export function FeedforwardFigure() {
 
   return (
     <Figure
-      number={6}
+      number={2}
       fixed={false}
       caption={
         <>
-          A simplified replay of Feedforward. While you type, the AI underlines
-          the words that leave a decision open, and the line above the box says
-          what kind of answer it plans. The questions and answers come from a
-          recorded run of the live demo, on a longer version of this request.
+          Try the underlined words. This replay uses questions and defaults from
+          a recording of Feedforward with a slightly longer prompt.
         </>
       }
     >
@@ -1423,7 +1414,7 @@ export function FeedforwardFigure() {
 }
 
 // -----------------------------------------------------------------------------
-// Figure 7: Leaving Blanks
+// Figure 3: Leaving Blanks
 // -----------------------------------------------------------------------------
 
 /** A blank as the post's own sentences show one: empty, with its faint hint */
@@ -1730,15 +1721,13 @@ export function BlanksFigure() {
 
   return (
     <Figure
-      number={7}
+      number={3}
       fixed={false}
       caption={
         <>
-          A simplified replay of Leaving Blanks. Fill in the three blanks, and
-          the answer goes on in the same turn. Then change one: with a different
-          number of guests, the menu stays and only the shopping list is
-          rewritten. The request and the blanks come from a recorded run of the
-          live demo; the menus and lists are shortened for this figure.
+          Fill in all three blanks, then try changing one. The prompt and blanks
+          come from a recording of Leaving Blanks. I shortened the menus and
+          shopping lists to fit here.
         </>
       }
     >
@@ -1898,7 +1887,7 @@ export function BlanksFigure() {
 }
 
 // -----------------------------------------------------------------------------
-// Figure 8: one request, three ways
+// Figure 4: one request, three ways
 // -----------------------------------------------------------------------------
 
 // The strip on the demos' home page ("Chat is still a walkie-talkie")
@@ -1944,14 +1933,11 @@ const WAYS: Way[] = [
 export function TurnsFigure() {
   return (
     <Figure
-      number={8}
+      number={4}
       caption={
         <>
-          One request, three ways. Today, a wrong guess costs you a second turn.
-          With Feedforward, the AI shows its plan while you type, and the answer
-          is right the first time. With Leaving Blanks, you fill each blank with
-          a click, and the answer goes on. Each send is one turn, so both demos
-          need one where today&rsquo;s chat needs two.
+          Each arrow marks a send. In this example, a correction that takes a
+          second message in chat fits into the first exchange in both demos.
         </>
       }
     >
