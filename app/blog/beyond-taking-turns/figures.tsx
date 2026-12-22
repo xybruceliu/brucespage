@@ -198,7 +198,7 @@ export function ElizaFigure() {
 type Span = {
   at: number
   len: number
-  /** What it is, written inside it (figure 8) */
+  /** What it is, written inside it (figure 4) */
   say?: string
   /** You press send at its end: the end of a turn */
   send?: boolean
@@ -463,9 +463,9 @@ export function StructuresFigure() {
       number={5}
       caption={
         <>
-          The three projects below explore what people and AI can do at the
-          same time, who can initiate a contribution, and what stays available
-          to edit. Adapted from Figure 1.2 of my thesis.
+          The three projects below explore what people and AI can do at the same
+          time, who can initiate a contribution, and what stays available to
+          edit. Adapted from Figure 1.2 of my thesis.
         </>
       }
     >
@@ -546,8 +546,8 @@ export function CaptionsFigure() {
       number={6}
       caption={
         <>
-          Visual Captions during a call. I&rsquo;ve recreated the interface
-          here with stand-in photos.
+          Visual Captions during a call. I&rsquo;ve recreated the interface here
+          with stand-in photos.
         </>
       }
     >
@@ -652,7 +652,7 @@ const THOUGHTS: { text: string; said?: boolean }[] = [
   { text: 'Maybe suggest the week after' },
 ]
 
-/** Thinking that nobody sees: dashed, as in figure 2 */
+/** Thinking that nobody sees: dashed, as in figure 5 */
 const UNSEEN = 'border border-dashed border-[var(--turn-ai)]/55'
 /** What the agent says out loud */
 const SAID =
@@ -665,9 +665,9 @@ export function ThoughtsFigure() {
       fixed={false}
       caption={
         <>
-          In Inner Thoughts, the agent considers several things it could say
-          as people talk. Only one makes it into this conversation. Adapted
-          from a slide in my talk.
+          In Inner Thoughts, the agent considers several things it could say as
+          people talk. Only one makes it into this conversation. Adapted from a
+          slide in my talk.
         </>
       }
     >
@@ -1246,8 +1246,8 @@ export function FeedforwardFigure() {
       fixed={false}
       caption={
         <>
-          Try the underlined words. This replay uses questions and defaults
-          from a recording of Feedforward with a slightly longer prompt.
+          Try the underlined words. This replay uses questions and defaults from
+          a recording of Feedforward with a slightly longer prompt.
         </>
       }
     >
@@ -1725,9 +1725,9 @@ export function BlanksFigure() {
       fixed={false}
       caption={
         <>
-          Fill in all three blanks, then try changing one. The prompt and
-          blanks come from a recording of Leaving Blanks. I shortened the
-          menus and shopping lists to fit here.
+          Fill in all three blanks, then try changing one. The prompt and blanks
+          come from a recording of Leaving Blanks. I shortened the menus and
+          shopping lists to fit here.
         </>
       }
     >
